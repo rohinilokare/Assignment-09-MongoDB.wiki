@@ -1,11 +1,12 @@
 Name : Rohini Lokare
 
-Assignment (1): Create Schema for NoSQL database containing Online course taking module. 
+## Assignment (1): Create Schema for NoSQL database containing Online course taking module. 
 
-1  . Database --------- onlinecoursedb 
-	use onlinecoursedb 
-*****************************************
-2. Collections / Table
+### 1  . Database : onlinecoursedb 
+  
+`use onlinecoursedb` 
+
+### 2. Collections / Table
 - User
 - course
 - user_courses
@@ -14,14 +15,10 @@ Assignment (1): Create Schema for NoSQL database containing Online course taking
 - Assignment
 -UserAssignmentDetails
 
-
-
 Collections :
 
 **User Collection** 
-
-db.createCollection("User")
------------------------------
+<pre>
 db.User.insert([{
 ... user_id : 1,
 ... user_name : "rohini",
@@ -32,70 +29,55 @@ db.User.insert([{
 { user_id : 4, user_name : "vaibhav", user_contact : 7458623153 },
 { user_id : 05, user_name : "Rahul", user_contact : 9825668691 }, 
 { user_id : 06, user_name : "rakul", user_contact : 956565557 }])
+</pre>
 
------------------------------------
+`db.User.find()`
 
-db.User.find()
+**Course Collection**
 
-** Course Collection** 
+`db.createCollection("course")`
 
-db.createCollection("course")
-
-db.course.insert([{
-... course_id : 1,
-... course_name : "Java"
-... },
-... {
-... course_id : 2,
-... course_name : "Ruby"
-... },
+<pre>
+db.course.insert([
+{ course_id : 1, course_name : "Java" },
+{ course_id : 2,course_name : "Ruby"},
 { course_id : 3, course_name : "Machine Learning" },
 { course_id : 4, course_name : "Java Script" }, 
 { course_id : 5, course_name : "Python" },
 { course_id : 6, course_name : "Angular JS" }, 
 { course_id : 7, course_name : "ReactJS" }
 ])
+</pre>
 
 
-db.course.find()
+`db.course.find()`
 
+ **User Courses Collection**
 
-*********************** User Courses Collection****************
- db.createCollection(“user_courses”)
+ `db.createCollection(“user_courses”)`
 
--------------------------- 
- db.user_courses.insert([{
-... user_id : 1,
-... course_id : 2
-... },
-... {
-... user_id : 1,
-... course_id : 5
-... },
-... {
-... user_id : 2,
-... course_id : 3
-... },
-... {user_id : 3,
-... course_id : 3
-... },
+<pre>
+ db.user_courses.insert([
+{ user_id : 1, course_id : 2 },
+{user_id : 1,course_id : 5},
+{user_id : 2,course_id : 3},
+{user_id : 3,course_id : 3},
 { user_id : 4, course_id : 5 }, 
 { user_id : 5, course_id : 7 }, 
 { user_id : 6, course_id : 5 }, 
 {user_id : 2, course_id : 3 }
 ])
+</pre>
+ 
+`db.user_courses.find()`
 
+ **Question Collection** 
 
---------------------------- 
-db.user_courses.find()
+`db.createCollection("Question")`
 
-
-***************************   Question Collection *******************
- db.createCollection("Questions") 
------------------------------------------------------ 
-
+<pre>
 for(var i = 1; i < 200 ; i++){
-... db.Questions.insert([{Que_id : i  , Question : “ what is your name ?”},
+... db.Question.insert([{Que_id : i  , Question : “ what is your name ?”},
 {Que_id : i+1  , Question : “ what is your surname?”}
 {Que_id : i+2  , Question : “ what is your school name ?”}
 {Que_id : i+3  , Question : “ whose your best friend ? ”}
@@ -103,13 +85,15 @@ for(var i = 1; i < 200 ; i++){
 {Que_id : i+5  , Question : “ what is machine learning ”}
 )
 ... }
+</pre>
 
------------------------- 
-db.Questions.find() 
+`db.Question.find()` 
 
-***************************** Answer Collection *************************** 
-db.createCollection("Answer")
-------------------------------------------------
+**Answer Collection**
+
+`db.createCollection("Answer")`
+
+<pre>
  db.Answer.insert([
 { "_id" : ObjectId("5d271eccd1fd6d8d60ec2d41"), "ans_id" : 1, "correct_answer" : "A", "Que_id" : 1, "options" : "A,B,C,D" },
 { "_id" : ObjectId("5d271eccd1fd6d8d60ec2d42"), "ans_id" : 2, "correct_answer" : "B", "Que_id" : 2, "options" : "A,B,C,D" },
@@ -127,40 +111,53 @@ db.createCollection("Answer")
 { "_id" : ObjectId("5d271eccd1fd6d8d60ec2d4e"), "ans_id" : 14, "correct_answer" : "B", "Que_id" : 14, "options" : "A,B,C,D" },
 { "_id" : ObjectId("5d271eccd1fd6d8d60ec2d4f"), "ans_id" : 15, "correct_answer" : "C", "Que_id" : 15, "options" : "A,B,C,D" }
 ])
+</pre>
 
+ **Course Question**
 
-********************* Course Question ******************************* 
- db.createCollection(“CourseQuestion”)
+ `db.createCollection(“CourseQuestion”)`
 
------------------------------------------------ 
-
+<pre>
 for(var i=0 ; i<4 ; i++){
 ... db.CourseQuestion.insert({course_id : 1 , Que_id : i})
 ... }
+</pre>
 
+<pre>
 for(var i=4 ; i<10 ; i++){
 ... db.CourseQuestion.insert({course_id : 2 , Que_id : i})
 ... }
+</pre>
 
+<pre>
 for(var i=10 ; i<15 ; i++){
 ... db.CourseQuestion.insert({course_id : 3 , Que_id : i})
 ... }
+</pre>
 
+<pre>
 for(var i=15 ; i<20 ; i++){
 ... db.CourseQuestion.insert({course_id : 4, Que_id : i})
 ... }
+</pre>
 
+<pre>
 for(var i=20 ; i<25; i++){
 ... db.CourseQuestion.insert({course_id : 5, Que_id : i})
 ... }
+</pre>
 
+<pre>
 for(var i=25 ; i<30; i++){
 ... db.CourseQuestion.insert({course_id : 6, Que_id : i})
 ... }
+</pre>
 
-*********************** User Assignment Details Collection ************** 
-db.createCollection(“UserAssignmentDetails”)
-------------------------------------------------------------
+**User Assignment Details Collection** 
+
+`db.createCollection(“UserAssignmentDetails”)`
+
+<pre>
 db.UserAssignmentDetails.insert([
 	{
 	"user_id" : 1,
@@ -202,13 +199,14 @@ db.UserAssignmentDetails.insert([
 	"Ans_id" : 25,
 	"Answer" : "B"
 	}])
+</pre>
 
-******************************************************************************
-*****************************     Query      **************************************
-******************************************************************************
-1. Find out Courses Belongs to user
-Query :
---------------------------------- display all user courses----------------
+ #  Query      
+
+## 1. Find out Courses Belongs to user
+**Query :**
+ **display all user courses**
+<pre>
 db.user_courses.aggregate({
 $lookup:
     {
@@ -218,10 +216,11 @@ $lookup:
         as: "course_name"
     }
 }).toArray();
+</pre>
 
+**For particular user ID ,Course Names**
 
-
--------------------------------- For particular user ID ,Course Names------------
+<pre>
 db.user_courses.aggregate([{
 $lookup:
     {
@@ -242,20 +241,21 @@ $lookup:
 	}
 }
 ]).toArray();
-
+</pre>
   
-2. How many questions assignment of course user answered
+## 2. How many questions assignment of course user answered
 
+<pre>
 db.UserAssignmentDetails.find(
    {
       $and: [
          {"user_id": 1}, {"Course_id": 1}
       ]
    }
-).count()                                                                                                                                                          
+).count()    
+</pre>                                                                                                                                                      
 
-3. Number of user who has completed course. Course will be considered complete if all the
-question under all the assignment are answered
+## 3. Number of user who has completed course. Course will be considered complete if all the question under all the assignment are answered
 
 
 
