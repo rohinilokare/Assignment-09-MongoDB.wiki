@@ -261,14 +261,13 @@ Query : for particular user_id check course complete or not
 
 <pre> 
 function compareCollection(Assignment, UserAssignmentDetails){
-	var Question_count = db.Assignment.find( {$and: [{"Ass_id": 1}, {"Course_id": 1}]}).count()
+	var Question_count = db.Assignment.find({"Course_id": 1}).count()
 	var Answer_Count = db.UserAssignmentDetails.find(
-   {
-      $and: [
-         {"user_id": 1}, {"Course_id": 1}
-      ]
-   }
-).count()
+             {
+                $and: [
+                   {"user_id": 1}, {"Course_id": 1}
+                 ]
+             }).count()
     if(Question_count == Answer_Count){
         return "course completed";
     }
