@@ -257,6 +257,18 @@ db.UserAssignmentDetails.find(
 
 ## 3. Number of user who has completed course. Course will be considered complete if all the question under all the assignment are answered
 
+<pre>
+var Question_count =function(){return  db.Assignment.find( $and: [{"user_id": 1}, {"Course_id": 1}]).count()}
+var Answer_Count = db.UserAssignmentDetails.find(
+   {
+      $and: [
+         {"user_id": 1}, {"Course_id": 1}
+      ]
+   }
+).count()
+}
+$lt : ["Question_count","Answer_Count"]
 
+</pre>
 
 
