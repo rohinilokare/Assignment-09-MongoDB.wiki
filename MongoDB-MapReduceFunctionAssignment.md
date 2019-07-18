@@ -32,28 +32,54 @@ Formula: Deviation = Actual Value - Target Value
 
 ## Query
 
-**1. Consolidate Targets specific data over timeline.**
+ output is for two query
+
+**1.Consolidate Targets specific data over timeline And Calculate deviation for each Target.**
 
 <pre>
-	 db.target_records.mapReduce(
-			function(){
-				var key = this.timeline;
-				var value ={
-					target_value: this.target_value,
-					actual_value: this.actual_value,
-					start_date: this.start_date,
-					end_date: this.end_date ,
-					sys_indicator_name: this.sys_indicator_name,
-					timeline: this.timeline
-				}
-			 emit(key,value);
-			},
-			function(key,values){
-			return Array.values
-			},
-			{
-				query :{$or: [{timeline : 2010}, {timeline : 2011},{timeline : 2012} ,{timeline : 2013},{timeline : 2014},{timeline : 2015},{timeline : 2016},{timeline : 2017},{timeline : 2018},{timeline : 2019},{timeline : 2020}] },
-				out : {inline: 1}
-			}
-			)
+var mapFunction = function() {
+var key = this.timeline;
+var value ={
+	sys_indicator_name: this.sys_indicator_name,
+	timeline: this.timeline,
+	target_value: this.target_value,
+	actual_value: this.actual_value,
+	deviation: this.actual_value - this.target_value
+}
+emit( key, value );
+};
+
+var reducedFunction = function(key,values){
+	var reducedObject = {
+			sys_indicator_name: 0,
+			target_value: 0,
+			actual_value: 0,
+			timeline: key,
+			deviation: 0,
+			};
+
+	values.forEach( function(value) {
+		reducedObject.sys_indicator_name = value.sys_indicator_name,
+		reducedObject.timeline = value.timeline;
+		reducedObject.target_value += value.target_value;
+		reducedObject.actual_value += NumberInt(value.actual_value);
+		reducedObject.deviation = reducedObject.actual_value - reducedObject.target_value;
+		}
+	);
+	return reducedObject;
+};
+
+var finalizeFunction = function (key,values) {
+	return values
+};
+
+db.target_records.mapReduce(
+	mapFunction,
+	reducedFunction,
+	{
+		query :{$or: [{timeline : 2010}, {timeline : 2011},{timeline : 2012} ,{timeline : 2013},{timeline : 2014},{timeline : 2015},{timeline : 2016},{timeline : 2017},{timeline : 2018},{timeline : 2019},{timeline : 2020}] },
+		out: {inline: 1},
+		finalize: finalizeFunction
+	}
+)
 </pre>
