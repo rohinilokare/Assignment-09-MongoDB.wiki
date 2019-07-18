@@ -83,3 +83,90 @@ db.target_records.mapReduce(
 	}
 )
 </pre>
+
+**Output **
+<pre>
+{
+	"results" : [
+		{
+			"_id" : 2011,
+			"value" : {
+				"sys_indicator_name" : "random target",
+				"target_value" : 7764,
+				"actual_value" : 2699,
+				"timeline" : 2011,
+				"deviation" : -5065
+			}
+		},
+		{
+			"_id" : 2012,
+			"value" : {
+				"sys_indicator_name" : "Target(12-15)",
+				"target_value" : 17838,
+				"actual_value" : 1032,
+				"timeline" : 2012,
+				"deviation" : -16806
+			}
+		},
+		{
+			"_id" : 2013,
+			"value" : {
+				"sys_indicator_name" : "Target(12-15)",
+				"timeline" : 2013,
+				"target_value" : 18224,
+				"actual_value" : "0.0",
+				"deviation" : -18224
+			}
+		},
+		{
+			"_id" : 2014,
+			"value" : {
+				"sys_indicator_name" : "Target(12-15)",
+				"timeline" : 2014,
+				"target_value" : 27200,
+				"actual_value" : "471.5",
+				"deviation" : -26728.5
+			}
+		},
+		{
+			"_id" : 2018,
+			"value" : {
+				"sys_indicator_name" : "Target formula(18-20)",
+				"timeline" : 2018,
+				"target_value" : 1560,
+				"actual_value" : "169.11111111111111",
+				"deviation" : -1390.888888888889
+			}
+		},
+		{
+			"_id" : 2019,
+			"value" : {
+				"sys_indicator_name" : "Target formula(18-20)",
+				"timeline" : 2019,
+				"target_value" : 2730,
+				"actual_value" : "0.0",
+				"deviation" : -2730
+			}
+		},
+		{
+			"_id" : 2020,
+			"value" : {
+				"sys_indicator_name" : "Target formula(18-20)",
+				"timeline" : 2020,
+				"target_value" : 3900,
+				"actual_value" : "0.0",
+				"deviation" : -3900
+			}
+		}
+	],
+	"timeMillis" : 29,
+	"counts" : {
+		"input" : 16,
+		"emit" : 16,
+		"reduce" : 2,
+		"output" : 7
+	},
+	"ok" : 1
+}
+
+</pre>
