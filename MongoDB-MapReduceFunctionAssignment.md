@@ -69,17 +69,11 @@ var reducedFunction = function(key,values){
 	return reducedObject;
 };
 
-var finalizeFunction = function (key,values) {
-	return values
-};
-
 db.target_records.mapReduce(
 	mapFunction,
 	reducedFunction,
 	{
-		query :{$or: [{timeline : 2010}, {timeline : 2011},{timeline : 2012} ,{timeline : 2013},{timeline : 2014},{timeline : 2015},{timeline : 2016},{timeline : 2017},{timeline : 2018},{timeline : 2019},{timeline : 2020}] },
 		out: {inline: 1},
-		finalize: finalizeFunction
 	}
 )
 </pre>
